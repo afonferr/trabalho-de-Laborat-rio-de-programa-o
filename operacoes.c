@@ -36,3 +36,16 @@ void construirMatrizPermutacoes(int vetor[N], int matriz[N][N]) {
         }
     }
 }
+
+// funcao que verifica qual o valor minimo do vetor 
+int encontrarMinimo(int vetor[N]) {
+    int minimo = vetor[0]; // atribui o primeiro elemento do vetor como o minimo para depois verificar correndo o resto se existe algum menor
+
+    for (int i = 1; i < N; i++) { // corre o vetor todo para verificar se existe algum numero menor 
+        if (vetor[i] < minimo) { // se, se verificar que existe um numero menor 
+            minimo = vetor[i]; // atribuio o valor menor ao minimo 
+        }
+    }
+
+    return minimo;
+}

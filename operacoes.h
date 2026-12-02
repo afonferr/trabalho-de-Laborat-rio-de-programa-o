@@ -19,4 +19,7 @@ void calcularCubosExtremos(const int vetor[10], int *cuboPrimeiro, int *cuboUlti
 #define N 10
 void construirMatrizPermutacoes(int vetor[N], int matriz[N][N]);
 
+//encontra o valor minimo do vetor
+int encontrarMinimo(int vetor[N]);
+
 #endif

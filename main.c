@@ -94,6 +94,7 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("\n1 - Somar os valores divisiveis por 3\n");
         printf("2 - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
         printf("3 - Construcao de uma matriz 10 por 10\n");
+        printf("4 - Identificacao do minimo de todos os elementos do vetor\n");
         printf("0 - Sair\n\n");
 
 
@@ -150,7 +151,14 @@ int main(void) // int indica que a função devolve um inteiro.
                                 }
                         printf("\n");
                         }
-                }   
+                }
+             // se a opcao 4 for escolhida, chama a funcao que verifical qual o nº minimo do vetor    
+             else if(opcao == 4)
+             {
+                int min;
+                min = encontrarMinimo(vetor);
+                printf("\nO elemento minimo do vetor e: %d\n", min);
+             }  
             
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
