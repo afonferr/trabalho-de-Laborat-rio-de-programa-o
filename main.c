@@ -1,0 +1,145 @@
+#include <stdio.h>
+
+#include "operacoes.h"
+
+
+// Função que pede ao utilizador 10 numeros inteiros entre -10 e 12.
+// Guarda os numeros num vetor de 10 posições (sao 10 elementos).
+// Verifica se os numeros são válidos e imprime os numeros escolhidos no final. (validação de entrada)
+
+
+
+int main(void) // int indica que a função devolve um inteiro. 
+               // void indica que a função não recebe argumentos.
+{
+    int vetor[10]; // Posições de 0 a 9. O vetor tem 10 posições, mas a contagem começa em 0.
+    
+    for (int i = 0; i < 10; i++) // Loop dos 10 elementos do vetor.
+
+    {
+
+        int lidos; // lidos indica quantos valores foram lidos com sucesso. Se for diferente de 1, significa que houve um erro na leitura.
+
+
+        do { 
+         // do ... while é um loop que verifica a condição. 
+        // Repete o pedido para a mesma posição até obter um valor válido.
+
+            printf("Escolhe um numero (%d/10): ", i + 1);
+
+            lidos = scanf("%d", &vetor[i]);
+
+            // %d indica que queres ler um inteiro.
+            // &vetor[i] indica que queres ler o valor para a posição i do vetor.
+
+
+            // Termina se já não houver mais dados para ler (EOF).
+
+            if (lidos == EOF) // EOF significa End of the File. 
+            {
+                return 0;
+            }
+            
+            // Descarta o resto da linha para que a próxima leitura comece com uma resposta nova. ( para situações como 2.5 = 2 e com letras)
+           
+            int c = getchar(); // c é uma variavel auxilidar
+
+            while (c != '\n' && c != EOF) // Enquanto c for diferente de \n e EOF, continua a ler.
+            {
+                c = getchar(); // Lê o próximo char.
+            }
+
+
+            // Verifica se o valor lido é válido. Se não for, pede novamente.
+
+            if (lidos != 1 || vetor[i] < -10 || vetor[i] > 12) // != significa diferente.
+            {
+                printf("Numero invalido. Escolhe um numero inteiro entre -10 e 12.\n");
+            }
+
+        } while (lidos != 1 || vetor[i] < -10 || vetor[i] > 12); // So aceita numeros entre -10 e 12.
+
+
+    }
+
+    // Mostra a lista de numeros escolhidos pelo utilizador no final.
+
+    printf("\nNumeros escolhidos: {"); 
+
+    for (int i = 0; i < 10; i++) // Loop de 0 a 9
+    {
+        printf("%d", vetor[i]);
+
+        if (i < 9) // Se não for o último elemento, adiciona uma vírgula.
+        {
+            printf(", ");
+        }
+    }
+
+    printf("}\n"); // Fecha o conjunto dos numeros escolhidos.
+
+
+
+    // Acaba aqui a seleção inicial dos 10 numeros inteiros.
+    //Começa o menu das operações estatísticas.
+
+
+    int opcao; // Variavel para guardar a opção escolhida pelo utilizador.
+
+    do {
+    
+
+        printf("\n\n ---------------- [ Menu ]---------------- \n");
+        printf("\n1 - Somar os valores divisiveis por 3\n");
+        printf("0 - Sair\n\n");
+
+
+        // Seleçao da opção do utilizador.
+
+        printf("Escolhe uma opcao: ");
+
+        int lidos = scanf("%d", &opcao); 
+
+        if (lidos == EOF)
+        {
+            return 0;
+        }
+
+        int c = getchar();
+        while (c != '\n' && c != EOF)
+        {
+            c = getchar();
+        }
+
+
+        if (lidos == 1) 
+        // Se a leitura foi bem sucedida, verifica a opção escolhida.
+        { 
+            
+            // Se a opção escolhida for 1, chama a função que soma os valores divisíveis por 3 do vetor.
+            if (opcao == 1)
+            {
+                int soma = somarMultiplosDeTres(vetor); // Chama a função que soma os valores divisíveis por 3 do vetor.
+
+
+                printf("A soma dos valores divisiveis por 3 e: %d\n", soma);
+            }
+
+            // Se a opcao for diferente de 0, mostra uma mensagem de erro.
+            else if (opcao != 0)
+            {
+                printf("Opcao invalida.\n");
+            }
+        }
+
+        else
+        {
+            printf("Opcao invalida.\n");
+            opcao = -1; // Para forçar a repetição do menu.
+        }
+
+
+    } while (opcao != 0); // Continua a mostrar o menu enquanto a opção escolhida for diferente de 0.
+
+    return 0;
+}
