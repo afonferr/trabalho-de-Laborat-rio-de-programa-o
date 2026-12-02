@@ -15,4 +15,8 @@ int somarMultiplosDeTres(const int vetor[10]); // Declaração da função que s
 // Calcula o cubo do primeiro (posição 0) e do último (posição 9) elemento do vetor.
 void calcularCubosExtremos(const int vetor[10], int *cuboPrimeiro, int *cuboUltimo);
 
+//contrucao de matriz 10por10
+#define N 10
+void construirMatrizPermutacoes(int vetor[N], int matriz[N][N]);
+
 #endif

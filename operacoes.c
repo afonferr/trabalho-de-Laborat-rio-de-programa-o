@@ -26,3 +26,13 @@ void calcularCubosExtremos(const int vetor[10], int *cuboPrimeiro, int *cuboUlti
     *cuboPrimeiro = vetor[0] * vetor[0] * vetor[0];
     *cuboUltimo = vetor[9] * vetor[9] * vetor[9];
 }
+
+//funcao para construir a matriz de 10 por 10 com a primeira linha a ver o vetor original e o resto com premutacoes
+#define N 10
+void construirMatrizPermutacoes(int vetor[N], int matriz[N][N]) {
+    for (int i = 0; i < N; i++) { // serve para conseguirmos ter as 10 linhas 
+        for (int j = 0; j < N; j++) { // serve para conseguirmos obter as 10 colunas 
+            matriz[i][j] = vetor[(j + i) % N]; //pega no vetor original, e descoloca-o de forma circular para obter permutacoes entre linhas
+        }
+    }
+}

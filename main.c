@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "operacoes.h"
+#define N 10
 
 
 // Função que pede ao utilizador 10 numeros inteiros entre -10 e 12.
@@ -92,6 +93,7 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("\n\n ---------------- [ Menu ]---------------- \n");
         printf("\n1 - Somar os valores divisiveis por 3\n");
         printf("2 - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
+        printf("3 - Construcao de uma matriz 10 por 10\n");
         printf("0 - Sair\n\n");
 
 
@@ -133,7 +135,22 @@ int main(void) // int indica que a função devolve um inteiro.
                 printf("Cubo do primeiro elemento (%d): %d\n", vetor[0], cuboPrimeiro);
                 printf("Cubo do ultimo elemento (%d): %d\n", vetor[9], cuboUltimo);
              }
-                
+             //se a opcao escolhida for 3, chama a funcao que construi a matriz 10por10
+             else if (opcao == 3)
+                {
+                    int matriz[N][N];
+                // chamada da funcao que contruira a matriz
+                    construirMatrizPermutacoes(vetor, matriz);
+                    // demostracao da matriz para o utilizador
+                    printf("\nMatriz 10x10 de permutacoes:\n");
+                    //ciclo for para consgeuir escrever a matriz 
+                        for (int i = 0; i < N; i++) {
+                            for (int j = 0; j < N; j++) {
+                                printf("%4d ", matriz[i][j]);
+                                }
+                        printf("\n");
+                        }
+                }   
             
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
