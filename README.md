@@ -1,1 +1,1 @@
-# trabalho-de-Laborat-rio-de-programa-o
+# trabalho-de-Laboratorio-de-programacao
