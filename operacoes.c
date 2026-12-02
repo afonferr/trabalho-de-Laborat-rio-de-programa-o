@@ -18,3 +18,11 @@ int somarMultiplosDeTres(const int vetor[10])
 
     return soma;
 }
+
+
+// Função que calcula o cubo do primeiro e do último elemento do vetor.
+void calcularCubosExtremos(const int vetor[10], int *cuboPrimeiro, int *cuboUltimo)
+{
+    *cuboPrimeiro = vetor[0] * vetor[0] * vetor[0];
+    *cuboUltimo = vetor[9] * vetor[9] * vetor[9];
+}
