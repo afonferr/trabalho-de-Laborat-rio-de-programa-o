@@ -12,6 +12,7 @@ int somarMultiplosDeTres(const int vetor[10]); // Declaração da função que s
 //O nome da função é somarMultiplosDeTres.
 // const int vetor[10] indica que a função recebe o vetor de inteiros e só vai ler os seus valores.
 
-
+// Calcula o cubo do primeiro (posição 0) e do último (posição 9) elemento do vetor.
+void calcularCubosExtremos(const int vetor[10], int *cuboPrimeiro, int *cuboUltimo);
 
 #endif
