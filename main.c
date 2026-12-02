@@ -95,6 +95,7 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("2 - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
         printf("3 - Construcao de uma matriz 10 por 10\n");
         printf("4 - Identificacao do minimo de todos os elementos do vetor\n");
+        printf("5 - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
         printf("0 - Sair\n\n");
 
 
@@ -158,8 +159,24 @@ int main(void) // int indica que a função devolve um inteiro.
                 int min;
                 min = encontrarMinimo(vetor);
                 printf("\nO elemento minimo do vetor e: %d\n", min);
-             }  
-            
+             }
+             //se a opcao escolhida for 5, chama a funcao que calculara o resultado da subtracao da primeira metade dos numeros do vetor com os da segunda metade  
+             else if(opcao == 5)
+             {
+                int resultado[N / 2]; //declaracao de que o nosso vetor resultado sera inteiro e vai ter metade dos elementos do vetor inicial
+
+                subtrairMetades(vetor, resultado); // chamada da funcao que calcula o vetor resutado da subtracao da primeira metade dos numeros do vetor inicial com os da segunda metade
+
+                printf("\nSubtracao da primeira metade com a segunda:\n");
+                printf("Vetor Resultado{");
+                for (int i = 0; i < N / 2; i++) { //ciclo que escrevera todos os elementos do nosso novo vetor
+                     printf("%d ", resultado[i]);
+                    }
+                printf("}");
+                printf("\n");
+             }
+
+
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
             {
@@ -172,8 +189,6 @@ int main(void) // int indica que a função devolve um inteiro.
             printf("Opcao invalida.\n");
             opcao = -1; // Para forçar a repetição do menu.
         }
-
-
     } while (opcao != 0); // Continua a mostrar o menu enquanto a opção escolhida for diferente de 0.
 
     return 0;

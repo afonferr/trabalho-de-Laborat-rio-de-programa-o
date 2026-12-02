@@ -49,3 +49,13 @@ int encontrarMinimo(int vetor[N]) {
 
     return minimo;
 }
+
+// funcao que calcula a subtracao da primeira metade de numeros do vetor com o da segunda metade
+void subtrairMetades(int vetor[N], int resultado[N / 2]) {
+    int metade = N / 2; // como  queremos dividir em o vetor em duas metades
+
+    for (int i = 0; i < metade; i++) {
+        resultado[i] = vetor[i] - vetor[i + metade]; // faz a subtracao do numero do vetor da primeira metade com o da segunda metade
+      //o resultado sera entap um vetor com metade do tamanho do inicial 
+    }
+}

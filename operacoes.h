@@ -22,4 +22,7 @@ void construirMatrizPermutacoes(int vetor[N], int matriz[N][N]);
 //encontra o valor minimo do vetor
 int encontrarMinimo(int vetor[N]);
 
+//calcula a subtracao da primeira metade de numeros do vetor com a segunda metade
+void subtrairMetades(int vetor[N], int resultado[N / 2]);
+
 #endif
