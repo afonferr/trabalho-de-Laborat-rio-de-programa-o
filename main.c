@@ -91,6 +91,7 @@ int main(void) // int indica que a função devolve um inteiro.
 
         printf("\n\n ---------------- [ Menu ]---------------- \n");
         printf("\n1 - Somar os valores divisiveis por 3\n");
+        printf("\n2 - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
         printf("0 - Sair\n\n");
 
 
@@ -124,7 +125,17 @@ int main(void) // int indica que a função devolve um inteiro.
 
                 printf("A soma dos valores divisiveis por 3 e: %d\n", soma);
             }
+            //se a opcao escolhida for 2, chama a funcao que faz o cubo do primeiro e do ultimo elemento do vetor
+            else if (opcao == 2)
+             {
+                int cuboPrimeiro, cuboUltimo;
+                calcularCubosExtremos(vetor, &cuboPrimeiro, &cuboUltimo);
 
+                printf("Cubo do primeiro elemento (%d): %d\n", vetor[0], cuboPrimeiro);
+                printf("Cubo do ultimo elemento (%d): %d\n", vetor[9], cuboUltimo);
+             }
+                
+            
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
             {
