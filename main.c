@@ -120,7 +120,7 @@ int main(void) // int indica que a função devolve um inteiro.
             // Se a opção escolhida for 1, chama a função que soma os valores divisíveis por 3 do vetor.
             if (opcao == 1)
             {
-                printf("Entrei na opcao 1\n");
+                
                 int soma = somarMultiplosDeTres(vetor); // Chama a função que soma os valores divisíveis por 3 do vetor.
                 printf("A soma dos valores divisiveis por 3 e: %d\n", soma);
             }
@@ -128,10 +128,8 @@ int main(void) // int indica que a função devolve um inteiro.
             else if (opcao == 2)
              {
                 int cuboPrimeiro, cuboUltimo;
-                printf("Entrei na opcao 2\n");
                 calcularCubosExtremos(vetor, &cuboPrimeiro, &cuboUltimo);
                 
-
                 printf("Cubo do primeiro elemento (%d): %d\n", vetor[0], cuboPrimeiro);
                 printf("Cubo do ultimo elemento (%d): %d\n", vetor[9], cuboUltimo);
              }
