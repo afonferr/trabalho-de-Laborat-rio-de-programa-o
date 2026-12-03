@@ -87,3 +87,24 @@ int calcularProdutoInterno(int vetor1[N], int vetor2[N]) {
 
     return produtoInterno;
 }
+
+//funcao que calcula o maximo divisor comum de pares consecutivos do vetor
+int calcularMDC(int a, int b) {
+    // Garante valores nao negativos caso o utilizador introduza numeros negativos
+    if (a < 0) a = -a;// Converte 'a' para positivo caso seja negativo
+    if (b < 0) b = -b;// Converte 'b' para positivo caso seja negativo 
+
+    while (b != 0) {// Repete o algoritmo de Euclides enquanto o divisor 'b' for diferente de zero
+        int resto = a % b;// Guarda o resto da divisao inteira de 'a' por 'b
+        a = b;// Atualiza 'a' com o valor anterior de 'b'
+        b = resto;// Atualiza 'b' com o resto calculado
+    }
+
+    return a;
+}
+
+void mdcParesSeguidos(int vetor[N], int resultado[N - 1]) {// Calcula o MDC de cada par de elementos consecutivos
+    for (int i = 0; i < N - 1; i++) {// Percorre ate N - 2 para formar pares (vetor[i], vetor[i + 1])
+        resultado[i] = calcularMDC(vetor[i], vetor[i + 1]);// Guarda o MDC do par atual no vetor resultado
+    }
+}

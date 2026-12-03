@@ -31,4 +31,8 @@ void simetricosOrdenadosCrescente(int vetor[N], int resultado[N]);
 //funcao que calcula o produto interno dos dois vetores
 int calcularProdutoInterno(int vetor1[N], int vetor2[N]);
 
+//funçoes precisas para calcular o maximo divisor comum (MDC) de dois numeros inteiros consecutivos do vetor, e guardar o resultado 
+int calcularMDC(int a, int b);
+void mdcParesSeguidos(int vetor[N], int resultado[N - 1]);
+
 #endif
