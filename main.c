@@ -202,9 +202,9 @@ int main(void) // int indica que a função devolve um inteiro.
                 printf("\n");
             
              }
-             else if (opcao == 7)
+             else if (opcao == 7) //se a opçao escolhida for 7, chama a funcao que mostra a pagina de ajuda
              {
-
+                mostrarAjuda(); // Apresenta a pagina de ajuda dentro do programa
              }
 
              else if (opcao == 8 ) // Se a opção for 8 e o segundo vetor ainda não foi criado

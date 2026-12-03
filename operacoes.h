@@ -41,4 +41,7 @@ void gerarMatrizProdutoAleatorio(int vetorInicial[N], int vetorAleatorio[N], int
 // Prototipo da funcao que calcula a transposta
 void calcularMatrizTransposta(int matriz[N][N], int transposta[N][N]);
 
+// Declara a funcao que apresenta a pagina de ajuda
+void mostrarAjuda(void); 
+
 #endif

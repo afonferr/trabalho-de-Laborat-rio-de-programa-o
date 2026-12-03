@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdio.h>
 
 
 // Função que soma os valores divisíveis por 3 de um vetor de 10 elementos.
@@ -131,4 +132,35 @@ void calcularMatrizTransposta(int matriz[N][N], int transposta[N][N]) { // Calcu
             transposta[j][i] = matriz[i][j]; // Troca o indice da linha pelo da coluna
         }
     }
+}
+
+
+void mostrarAjuda(void) { // Imprime a pagina de ajuda com a descricao das funcionalidades
+    printf("\n==================== [ AJUDA ] ====================\n"); // Cabecalho da pagina de ajuda
+    printf("Como iniciar o programa:\n"); // Secao de arranque do programa
+    printf("  - Na pasta do projeto, compile com 'make' e execute './programa'.\n"); // Instrucao de compilacao e execucao normal
+    printf("  - Pode tambem iniciar com './programa --help' para ver esta ajuda.\n\n"); // Instrucao de execucao com a flag --help
+
+    printf("Funcionamento do menu:\n"); // Secao que explica o ciclo do menu
+    printf("  - Ao iniciar, introduz o vetor inicial de 10 numeros inteiros.\n"); // Explica a leitura inicial do vetor
+    printf("  - Enquanto a opcao escolhida for diferente de 0, o programa regressa\n"); // Explica que o menu se repete enquanto opcao != 0
+    printf("    ao menu para poder usar as funcionalidades que pretender.\n"); // Reforca que pode chamar varias funcionalidades
+    printf("  - O programa so encerra quando escolher a opcao 0.\n\n"); // Explica a condicao de saida (opcao 0)
+
+    printf("Funcionalidades minimas:\n"); // Secao das opcoes base
+    printf("  1 - Soma os elementos do vetor divisiveis por 3.\n"); // Descricao da opcao 1
+    printf("  2 - Calcula o cubo do primeiro e do ultimo elemento do vetor.\n"); // Descricao da opcao 2
+    printf("  3 - Constroi uma matriz 10x10 com o vetor na 1.a linha e permutacoes nas restantes.\n"); // Descricao da opcao 3
+    printf("  4 - Identifica o menor valor entre todos os elementos do vetor.\n"); // Descricao da opcao 4
+    printf("  5 - Subtrai a 1.a metade do vetor pela 2.a metade (vetor com metade do tamanho).\n"); // Descricao da opcao 5
+    printf("  6 - Devolve o vetor ordenado por ordem crescente dos seus valores simetricos (-x).\n\n"); // Descricao da opcao 6
+
+    printf("Funcionalidades avancadas e utilitarios:\n"); // Secao das opcoes extra
+    printf("  7 - Mostra esta pagina de ajuda.\n"); // Descricao da opcao 7
+    printf("  8 - Le um segundo vetor (na 1.a vez) e calcula o produto interno com o inicial.\n"); // Descricao da opcao 8
+    printf(" 10 - Gera um vetor 1x10 aleatorio e calcula a matriz 10x10 do produto.\n"); // Descricao da opcao 10
+    printf(" 11 - Calcula e apresenta a transposta da matriz gerada na opcao 10.\n"); // Descricao da opcao 11
+    printf("  0 - Termina o programa.\n\n"); // Descricao da opcao 0
+
+    printf("===================================================\n\n"); // Fecha a pagina de ajuda
 }
