@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h> // Necessario para usar strcmp na flag --help
 
 #include "operacoes.h"
 #define N 10
@@ -12,9 +13,18 @@
 
 
 
-int main(void) // int indica que a função devolve um inteiro. 
-               // void indica que a função não recebe argumentos.
+int main(int argc, char *argv[]) //// Recebe os argumentos passados na linha de comandos
+                // int indica que a função devolve um inteiro. 
+                
 {
+    if (argc > 1 && strcmp(argv[1], "--help") == 0) { // Verifica se o utilizador executou com --help
+        mostrarAjuda(); // Mostra a pagina de ajuda
+        return 0; // Sai logo do programa sem pedir o vetor inicial nem abrir o menu
+    }
+
+    (void)argc; // Evita aviso de parametro nao utilizado quando nao ha argumentos // void indica que a função não recebe argumentos.
+    (void)argv; // Evita aviso de parametro nao utilizado quando nao ha argumentos
+
     int vetor[10]; // Posições de 0 a 9. O vetor tem 10 posições, mas a contagem começa em 0.
     int segundoVetor[N]; // Declara o segundo vetor para opcao 8
     int matrizProduto[N][N]; // Guarda a matriz 10x10 para poder ser usada tambem na opcao 11
