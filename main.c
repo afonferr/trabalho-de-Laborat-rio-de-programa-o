@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #include "operacoes.h"
 #define N 10
@@ -93,17 +95,18 @@ int main(void) // int indica que a função devolve um inteiro.
     
 
         printf("\n\n ---------------- [ Menu ]---------------- \n");
-        printf("\n1 - Somar os valores divisiveis por 3\n");
-        printf("2 - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
-        printf("3 - Construcao de uma matriz 10 por 10\n");
-        printf("4 - Identificacao do minimo de todos os elementos do vetor\n");
-        printf("5 - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
-        printf("6 - Devolucao do vetor ordenado por ordem crescente dos seus valores simetricos \n");
-        printf("7 - Ajuda");
+        printf("\n1  - Somar os valores divisiveis por 3\n");
+        printf("2  - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
+        printf("3  - Construcao de uma matriz 10 por 10\n");
+        printf("4  - Identificacao do minimo de todos os elementos do vetor\n");
+        printf("5  - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
+        printf("6  - Devolucao do vetor ordenado por ordem crescente dos seus valores simetricos \n");
+        printf("7  - Ajuda");
         printf("\n\n------------- [ Funcionalidades avancadas ]------------- \n");
-        printf("8 - Produto interno com novo vetor\n");
-        printf("9 - Maximo divisor comum de pares consecutivos\n");
-        printf("0 - Sair\n\n");
+        printf("8  - Produto interno com novo vetor\n");
+        printf("9  - Maximo divisor comum de pares consecutivos\n");
+        printf("10 - Geracao de vetor aleatorio 1x10 e matriz 10x10 resultante do produto\n");
+        printf("0  - Sair\n\n");
 
 
         // Seleçao da opção do utilizador.
@@ -242,7 +245,35 @@ int main(void) // int indica que a função devolve um inteiro.
                     printf("MDC(%d, %d) = %d\n", vetor[i], vetor[i + 1], resultado[i]);
                 }
              }
+            else if (opcao == 10)
+            {
+                srand(time(NULL)); // Inicializa o gerador de numeros aleatorios com a hora atual
+                int matrizProduto[N][N]; // Guarda a matriz 10x10 para poder ser usada tambem na opcao 11
+                int matrizGerada = 0;    // 0 = ainda nao foi gerada; 1 = ja foi gerada
+                int vetorAleatorio[N]; // Declara o vetor 1x10 que vai armazenar os valores aleatorios gerados
 
+                gerarMatrizProdutoAleatorio(vetor, vetorAleatorio, matrizProduto); // Gera o vetor aleatorio e calcula a matriz 10x10 do produto
+                matrizGerada = 1; // Assinala que a matriz ja foi criada para ficar disponivel na opcao 11
+
+                printf("\nVetor aleatorio gerado: {"); // Abre a apresentacao do vetor aleatorio em formato de conjunto
+                for (int i = 0; i < N; i++) { // Percorre todos os elementos do vetor aleatorio (0 a N - 1)
+                    printf("%d", vetorAleatorio[i]); // Imprime o elemento atual do vetor aleatorio
+                    if (i < N - 1) { // Verifica se nao e o ultimo elemento antes de escrever o separador
+                        printf(", "); // Coloca virgula e espaco entre os elementos
+                    }
+                }
+                 printf("}\n"); // Fecha o conjunto com chaveta e muda de linha
+
+                printf("\nMatriz 10x10 resultante do produto:\n"); // Escreve o titulo antes de mostrar a matriz
+                for (int i = 0; i < N; i++) { // Percorre cada linha da matriz 10x10
+                    for (int j = 0; j < N; j++) { // Percorre cada coluna da linha atual
+                        printf("%4d ", matrizProduto[i][j]); // Imprime o valor da celula alinhado a 4 caracteres
+                    }
+                    printf("\n"); // Salta para a linha seguinte apos imprimir uma linha completa
+                }
+            }
+
+            
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
             {

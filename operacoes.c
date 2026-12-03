@@ -1,4 +1,7 @@
 #include "operacoes.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 
 // Função que soma os valores divisíveis por 3 de um vetor de 10 elementos.
@@ -106,5 +109,18 @@ int calcularMDC(int a, int b) {
 void mdcParesSeguidos(int vetor[N], int resultado[N - 1]) {// Calcula o MDC de cada par de elementos consecutivos
     for (int i = 0; i < N - 1; i++) {// Percorre ate N - 2 para formar pares (vetor[i], vetor[i + 1])
         resultado[i] = calcularMDC(vetor[i], vetor[i + 1]);// Guarda o MDC do par atual no vetor resultado
+    }
+}
+
+//funcao que gera um vetor aleatorio de 10 elementos e uma matriz 10x10 resultante do produto do vetor inicial com o vetor aleatorio
+void gerarMatrizProdutoAleatorio(int vetorInicial[N], int vetorAleatorio[N], int matriz[N][N]) {
+    for (int i = 0; i < N; i++) { // Percorre as 10 posicoes para preencher o vetor aleatorio
+        vetorAleatorio[i] = (rand() % 10) + 1; // Gera um numero aleatorio entre 1 e 10
+    }
+
+    for (int i = 0; i < N; i++) { // Percorre as 10 linhas (elementos do vetor inicial)
+        for (int j = 0; j < N; j++) { // Percorre as 10 colunas (elementos do vetor aleatorio)
+            matriz[i][j] = vetorInicial[i] * vetorAleatorio[j]; // Calcula o produto do elemento i pelo elemento j
+        }
     }
 }
