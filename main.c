@@ -183,10 +183,13 @@ int main(void) // int indica que a função devolve um inteiro.
                 simetricosOrdenadosCrescente(vetor, resultado);// Calcula os simetricos e ordena por ordem crescente
 
                 printf("\nVetor ordenado por ordem crescente dos valores simetricos:\n");// Mostra o titulo do resultado
+                printf("{");
                 for (int i = 0; i < N; i++) { // Percorre todos os elementos do vetor ordenado
                     printf("%d ", resultado[i]); // Imprime cada elemento na mesma linha
                 }
+                printf ("}");
                 printf("\n");
+            
              }
 
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
