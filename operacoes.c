@@ -76,3 +76,14 @@ void simetricosOrdenadosCrescente(int vetor[N], int resultado[N]) {
         }
     }
 }
+
+//funcao que calcula o produto interno dos dois vetores 
+int calcularProdutoInterno(int vetor1[N], int vetor2[N]) {
+    int produtoInterno = 0;
+
+    for (int i = 0; i < N; i++) {
+        produtoInterno += vetor1[i] * vetor2[i];
+    }
+
+    return produtoInterno;
+}

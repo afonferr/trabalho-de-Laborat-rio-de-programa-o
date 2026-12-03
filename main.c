@@ -14,6 +14,8 @@ int main(void) // int indica que a função devolve um inteiro.
                // void indica que a função não recebe argumentos.
 {
     int vetor[10]; // Posições de 0 a 9. O vetor tem 10 posições, mas a contagem começa em 0.
+    int segundoVetor[N];
+    int segundoVetorCriado = 0; // 0 = ainda nao foi criado; 1 = ja foi criado
     
     for (int i = 0; i < 10; i++) // Loop dos 10 elementos do vetor.
 
@@ -97,6 +99,9 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("4 - Identificacao do minimo de todos os elementos do vetor\n");
         printf("5 - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
         printf("6 - Devolucao do vetor ordenado por ordem crescente dos seus valores simetricos \n");
+        printf("7 - Ajuda");
+        printf("\n\n------------- [ Funcionalidades avancadas ]------------- \n");
+        printf("8 - Produto interno com novo vetor\n");
         printf("0 - Sair\n\n");
 
 
@@ -121,7 +126,36 @@ int main(void) // int indica que a função devolve um inteiro.
         if (lidos == 1) 
         // Se a leitura foi bem sucedida, verifica a opção escolhida.
         { 
-            
+          //atualização
+            int segundoVetor[N]; // Declara o segundo vetor para opcoes acima de 7
+
+            if (opcao > 7 && !segundoVetorCriado) // Se a opcao escolhida for acima de 7, pede um segundo vetor, se o vetor 2 já foi criado ele usa esse e não pede um novo
+            {
+                printf("\n--- Introduza os valores para o segundo vetor ---\n"); 
+                    for (int i = 0; i < N; i++) //ciclo for para criar o segundo vetor
+                    {
+                        printf("Escolhe um numero (%d/%d): ", i + 1, N);
+                        scanf("%d", &segundoVetor[i]);
+                    }
+                    printf("\n Numeros escolhidos 2 vetor: {"); 
+
+                    for (int i = 0; i < 10; i++) // Loop de 0 a 9 //ciclo for para mostrar o segundo vetor
+                    {
+                        printf("%d", vetor[i]);
+                        printf(",");
+                    }
+                    printf ("} \n\n");
+
+                // Limpa o '\n' que fica no buffer apos o ultimo scanf do segundo vetor
+                int ch = getchar();
+                 while (ch != '\n' && ch != EOF)
+                {
+                    ch = getchar();
+                }
+                segundoVetorCriado = 1;
+            }
+            //ate aqui
+
             // Se a opção escolhida for 1, chama a função que soma os valores divisíveis por 3 do vetor.
             if (opcao == 1)
             {
@@ -190,6 +224,25 @@ int main(void) // int indica que a função devolve um inteiro.
                 printf ("}");
                 printf("\n");
             
+             }
+             else if (opcao == 7)
+             {
+
+             }
+
+             else if (opcao == 8)
+             {
+                printf("\nNumeros escolhidos (2.o vetor): {"); //mostra o vetor 2 que foi usado
+                for (int i = 0; i < N; i++) {
+                    printf("%d", segundoVetor[i]);
+                    if (i < N - 1) {
+                    printf(", ");
+                    }
+                }
+                printf("}\n");
+
+                int prodInterno = calcularProdutoInterno(vetor, segundoVetor); // chama a funcao que calcula o produto interno dos dois vetors
+                printf("O produto interno entre os dois vetores e: %d\n", prodInterno); //mostra o resultado dos dois produtos internos
              }
 
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.

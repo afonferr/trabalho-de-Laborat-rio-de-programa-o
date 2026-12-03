@@ -28,4 +28,7 @@ void subtrairMetades(int vetor[N], int resultado[N / 2]);
 //funcao que  Devolve o vetor ordenado por ordem crescente dos seus valores simétricos
 void simetricosOrdenadosCrescente(int vetor[N], int resultado[N]);
 
+//funcao que calcula o produto interno dos dois vetores
+int calcularProdutoInterno(int vetor1[N], int vetor2[N]);
+
 #endif
