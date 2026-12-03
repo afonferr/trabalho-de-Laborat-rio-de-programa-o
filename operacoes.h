@@ -25,4 +25,7 @@ int encontrarMinimo(int vetor[N]);
 //calcula a subtracao da primeira metade de numeros do vetor com a segunda metade
 void subtrairMetades(int vetor[N], int resultado[N / 2]);
 
+//funcao que  Devolve o vetor ordenado por ordem crescente dos seus valores simétricos
+void simetricosOrdenadosCrescente(int vetor[N], int resultado[N]);
+
 #endif

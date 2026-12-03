@@ -59,3 +59,20 @@ void subtrairMetades(int vetor[N], int resultado[N / 2]) {
       //o resultado sera entap um vetor com metade do tamanho do inicial 
     }
 }
+
+//funcao que  Devolve o vetor ordenado por ordem crescente dos seus valores simétricos
+void simetricosOrdenadosCrescente(int vetor[N], int resultado[N]) {
+    for (int i = 0; i < N; i++) { //ciclo for para poder correr todos os elementos do vetor inicial
+        resultado[i] = -vetor[i]; // passagem de todos os elementos do vetor inicial para o seu simétrico 
+    }
+
+    for (int i = 0; i < N - 1; i++) { //ciclo for para correr os novos elementos do novo vetor 
+        for (int j = 0; j < N - 1 - i; j++) {
+            if (resultado[j] > resultado[j + 1]) { //serve para ordenar o novo vetor por ordem decrescente
+                int temp = resultado[j]; //guarda o valor da posição j em temp.
+                resultado[j] = resultado[j + 1]; //move o valor seguinte para a posição j.
+                resultado[j + 1] = temp; //coloca o valor original (guardado em temp) na posição j + 1
+            }
+        }
+    }
+}

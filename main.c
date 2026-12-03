@@ -96,6 +96,7 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("3 - Construcao de uma matriz 10 por 10\n");
         printf("4 - Identificacao do minimo de todos os elementos do vetor\n");
         printf("5 - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
+        printf("6 - Devolucao do vetor ordenado por ordem crescente dos seus valores simetricos \n");
         printf("0 - Sair\n\n");
 
 
@@ -175,7 +176,18 @@ int main(void) // int indica que a função devolve um inteiro.
                 printf("}");
                 printf("\n");
              }
+             else if (opcao == 6)
+             {
+                int resultado[N];// Cria o vetor de 10 posicoes para guardar os simetricos ordenados
 
+                simetricosOrdenadosCrescente(vetor, resultado);// Calcula os simetricos e ordena por ordem crescente
+
+                printf("\nVetor ordenado por ordem crescente dos valores simetricos:\n");// Mostra o titulo do resultado
+                for (int i = 0; i < N; i++) { // Percorre todos os elementos do vetor ordenado
+                    printf("%d ", resultado[i]); // Imprime cada elemento na mesma linha
+                }
+                printf("\n");
+             }
 
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
