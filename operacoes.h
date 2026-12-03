@@ -38,4 +38,7 @@ void mdcParesSeguidos(int vetor[N], int resultado[N - 1]);
 //funcao que gera um vetor aleatorio de 10 elementos e uma matriz 10x10 resultante do produto do vetor inicial com o vetor aleatorio
 void gerarMatrizProdutoAleatorio(int vetorInicial[N], int vetorAleatorio[N], int matriz[N][N]);
 
+// Prototipo da funcao que calcula a transposta
+void calcularMatrizTransposta(int matriz[N][N], int transposta[N][N]);
+
 #endif

@@ -17,6 +17,8 @@ int main(void) // int indica que a função devolve um inteiro.
 {
     int vetor[10]; // Posições de 0 a 9. O vetor tem 10 posições, mas a contagem começa em 0.
     int segundoVetor[N]; // Declara o segundo vetor para opcao 8
+    int matrizProduto[N][N]; // Guarda a matriz 10x10 para poder ser usada tambem na opcao 11
+    int matrizGerada = 0;    // 0 = ainda nao foi gerada; 1 = ja foi gerada
     
     
     for (int i = 0; i < 10; i++) // Loop dos 10 elementos do vetor.
@@ -106,6 +108,7 @@ int main(void) // int indica que a função devolve um inteiro.
         printf("8  - Produto interno com novo vetor\n");
         printf("9  - Maximo divisor comum de pares consecutivos\n");
         printf("10 - Geracao de vetor aleatorio 1x10 e matriz 10x10 resultante do produto\n");
+        printf("11 - Calculo e apresentacao da matriz transposta do ponto anterior\n");
         printf("0  - Sair\n\n");
 
 
@@ -248,8 +251,6 @@ int main(void) // int indica que a função devolve um inteiro.
             else if (opcao == 10)
             {
                 srand(time(NULL)); // Inicializa o gerador de numeros aleatorios com a hora atual
-                int matrizProduto[N][N]; // Guarda a matriz 10x10 para poder ser usada tambem na opcao 11
-                int matrizGerada = 0;    // 0 = ainda nao foi gerada; 1 = ja foi gerada
                 int vetorAleatorio[N]; // Declara o vetor 1x10 que vai armazenar os valores aleatorios gerados
 
                 gerarMatrizProdutoAleatorio(vetor, vetorAleatorio, matrizProduto); // Gera o vetor aleatorio e calcula a matriz 10x10 do produto
@@ -272,20 +273,40 @@ int main(void) // int indica que a função devolve um inteiro.
                     printf("\n"); // Salta para a linha seguinte apos imprimir uma linha completa
                 }
             }
-
             
+            else if (opcao == 11)
+            {
+                if (!matrizGerada) { // Verifica se a matriz do ponto anterior (opcao 10) ja foi gerada
+                     printf("\nAviso: Primeiro precisa de executar a opcao 10 para gerar a matriz!\n"); // Informa o utilizador caso ainda nao tenha gerado a matriz
+                } 
+                else {
+                    int transposta[N][N]; // Declara a matriz 10x10 que vai guardar o resultado transposto
+
+                    calcularMatrizTransposta(matrizProduto, transposta); // Calcula a transposta a partir da matrizProduto
+
+                    printf("\nMatriz transposta 10x10:\n"); // Escreve o titulo da matriz transposta
+                        for (int i = 0; i < N; i++) { // Percorre cada linha da matriz transposta
+                            for (int j = 0; j < N; j++) { // Percorre cada coluna da matriz transposta
+                                printf("%4d ", transposta[i][j]); // Imprime cada elemento alinhado a 4 caracteres
+                            }
+                            printf("\n"); // Salta para a linha seguinte apos imprimir uma linha completa
+                        }
+                }
+            }    
+
             // Se a opcao for diferente de 0, mostra uma mensagem de erro.
             else if (opcao != 0)
             {
                 printf("Opcao invalida.\n");
             }
         }
-
+        
         else
         {
             printf("Opcao invalida.\n");
             opcao = -1; // Para forçar a repetição do menu.
         }
+    
     } while (opcao != 0); // Continua a mostrar o menu enquanto a opção escolhida for diferente de 0.
 
     return 0;

@@ -124,3 +124,11 @@ void gerarMatrizProdutoAleatorio(int vetorInicial[N], int vetorAleatorio[N], int
         }
     }
 }
+
+void calcularMatrizTransposta(int matriz[N][N], int transposta[N][N]) { // Calcula a matriz transposta de uma matriz 10x10
+    for (int i = 0; i < N; i++) { // Percorre cada linha da matriz original
+        for (int j = 0; j < N; j++) { // Percorre cada coluna da matriz original
+            transposta[j][i] = matriz[i][j]; // Troca o indice da linha pelo da coluna
+        }
+    }
+}
