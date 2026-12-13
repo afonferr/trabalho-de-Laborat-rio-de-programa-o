@@ -111,7 +111,7 @@ int main(int argc, char *argv[]) //// Recebe os argumentos passados na linha de 
         printf("2  - Calculo do cubo de primeiro e ultimo elementos no vetor\n");
         printf("3  - Construcao de uma matriz 10 por 10\n");
         printf("4  - Identificacao do minimo de todos os elementos do vetor\n");
-        printf("5  - Calculo da subtraca o da primeira metade dos elementos no vetor com os da segunda metade \n");
+        printf("5  - Calculo da subtracao da primeira metade dos elementos no vetor com os da segunda metade \n");
         printf("6  - Devolucao do vetor ordenado por ordem crescente dos seus valores simetricos \n");
         printf("7  - Ajuda");
         printf("\n\n------------- [ Funcionalidades avancadas ]------------- \n");
